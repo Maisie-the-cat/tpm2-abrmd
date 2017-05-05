@@ -30,6 +30,8 @@
 #include <inttypes.h>
 #include <sapi/tpm20.h>
 
+#define PRIxHANDLE "08" PRIx32
+
 TSS2_RC
 tcti_context_init (
     TSS2_TCTI_CONTEXT **tcti_context
@@ -75,4 +77,15 @@ TSS2_RC
 flush_context (
     TSS2_SYS_CONTEXT *sapi_context,
     TPM_HANDLE        handle
+    );
+
+TSS2_RC
+start_auth_session (
+    TSS2_SYS_CONTEXT      *sapi_context,
+    TPMI_SH_AUTH_SESSION  *session_handle
+    );
+
+void
+prettyprint_context (
+    TPMS_CONTEXT *context
     );
